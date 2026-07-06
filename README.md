@@ -1,17 +1,85 @@
-# Orbit Shell (α/β)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/EngThi/Orbit)
 
-A simple, modular, and interactive shell written in C, with command history, aliases, and system-like execution wrappers.
+
+# Orbit Shell (α)
+
+A small command-line shell written in **C** to explore how real systems process, dispatch, and execute commands.
+
+Orbit started as a single-file learning project and is slowly evolving into a modular command execution engine. The goal isn't to recreate Bash, but to understand the core ideas behind shells, interpreters, and system tools from scratch.
 
 ## Features
 
-- **Command History:** Stores execution history in a local file (history.txt) and allows you to replay or clear it.
-- **Aliases:** Custom shortcut mappings (e.g., `alias ll run ls -la` -> `ll`).
-- **Dynamic Prompt:** Shell prompt is interactive and system-native on Linux, visually clean, showing the current directory path.
-- **Command Table:** Dispatch logic organized using structured arrays and function pointers.
+- **Command History**
+  Stores command history in `history.txt`, with support for viewing, replaying, and clearing entries.
 
-> *Simple* for now, but I’ll soon add and improve the features and interactions.
+- **Aliases**
 
-## Compiling
+  Create shortcuts for repetitive commands.
+
+  Example:
+  ```bash
+  alias ll run ls -la
+  ll
+  ```
+
+- **System Integration**
+  Execute Linux commands through Orbit and navigate directories with built-in wrappers.
+
+- **Dynamic Prompt**
+  Clean terminal prompt showing the current working directory.
+
+- **Command Dispatcher**
+  Commands are organized through a command table and function pointers instead of a long `if/else` chain.
+
+- **Modular Architecture**
+  Orbit is split into independent modules for parsing, history management, and command execution, making it easier to extend.
+
+## How it works
+
+![arquitetura](assets/arquitetura.png)
+
+Commands are parsed into tokens, routed through a command table, and executed by dedicated handlers. This structure keeps the code organized and makes adding new commands straightforward.
+
+## Current Commands
+
+```bash
+help
+echo
+sum
+history
+repeat
+clear_history
+run
+cd
+alias
+```
+
+## Showcase
+
+
+Example session:
+
+```bash
+Orbit β > echo hello world
+
+Orbit β > sum 10 20 30
+
+Orbit β > history
+
+Orbit β > alias ll run ls -la
+
+Orbit β > ll
+```
+
+## Why I Built It
+
+I wanted to learn more than just C syntax.
+
+I wanted to understand how real command-driven systems work: parsing user input, dispatching commands, interacting with the operating system, keeping state, and organizing software into maintainable components.
+
+Orbit is my playground for exploring those concepts.
+
+## Building
 
 ```bash
 make
