@@ -60,15 +60,15 @@ alias
 Example session:
 
 ```bash
-Orbit β > echo hello world
+Orbit α > echo hello world
 
-Orbit β > sum 10 20 30
+Orbit α > sum 10 20 30
 
-Orbit β > history
+Orbit α > history
 
-Orbit β > alias ll run ls -la
+Orbit α > alias ll run ls -la
 
-Orbit β > ll
+Orbit α > ll
 ```
 
 ## Why I Built It
@@ -79,14 +79,20 @@ I wanted to understand how real command-driven systems work: parsing user input,
 
 Orbit is my playground for exploring those concepts.
 
-## Building
+## Build
 
 ```bash
 make
 ```
 
-## Running
+## Download
 
+Pre-built Linux x86_64 binaries are available in the releases:
+
+**[Download the latest release](https://github.com/EngThi/Orbit/releases/latest)**
+
+After downloading:
 ```bash
-./orbit
+chmod +x orbit-linux-x86_64
+./orbit-linux-x86_64
 ```
