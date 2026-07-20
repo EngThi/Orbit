@@ -7,6 +7,8 @@
 #include "system_utils.h"
 
 int main() {
+    load_aliases();
+
     char input[MAX_INPUT];
     char *args[MAX_ARGS];
 
@@ -14,18 +16,16 @@ int main() {
         print_prompt();
 
         if (fgets(input, sizeof(input), stdin) == NULL) {
+            printf("\nExiting...\n");
             break;
         }
 
-        // copia original para histórico
         char original[MAX_INPUT];
-        strcpy(original, input);
+        snprintf(original, sizeof(original), "%s", input);
 
-        // remove \n e \r
         input[strcspn(input, "\r\n")] = '\0';
         original[strcspn(original, "\r\n")] = '\0';
 
-        // salva histórico
         if (strlen(original) > 0) {
             salvar_historico(original);
         }
@@ -34,35 +34,31 @@ int main() {
             continue;
         }
 
-        // Expand alias
         char expanded[MAX_INPUT];
-        if (expand_alias(input, expanded)) {
-            strcpy(input, expanded);
+        if (expand_alias(input, expanded, sizeof(expanded))) {
+            snprintf(input, sizeof(input), "%s", expanded);
         }
 
-        // parse
         parse_input(input, args);
 
         if (args[0] == NULL) continue;
 
-        // exit separado (mais simples)
         if (strcmp(args[0], "exit") == 0) {
-            printf("Saindo...\n");
+            printf("Exiting...\n");
             break;
         }
 
-        // dispatcher
-        int encontrado = 0;
+        int is_builtin = 0;
         for (int i = 0; i < total_commands; i++) {
             if (strcmp(args[0], commands[i].name) == 0) {
                 commands[i].func(args);
-                encontrado = 1;
+                is_builtin = 1;
                 break;
             }
         }
 
-        if (!encontrado) {
-            printf("Comando desconhecido\n");
+        if (!is_builtin) {
+            execute_external(args);
         }
     }
 

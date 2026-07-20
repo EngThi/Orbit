@@ -1,4 +1,5 @@
-history.txt
-mini-s
-tests
+*.o
 orbit
+orbit-linux-x86_64
+history.txt
+.orbit/

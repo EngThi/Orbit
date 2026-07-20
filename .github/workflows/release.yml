@@ -10,24 +10,38 @@ permissions:
 
 jobs:
   build:
-    name: Build and Release
-    runs-on: ubuntu-latest
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: orbit-linux-x86_64
+            binary_name: orbit-linux-x86_64
+          - os: macos-latest
+            target: orbit-macos-x86_64
+            binary_name: orbit-macos-x86_64
+          - os: windows-latest
+            target: orbit-windows-x86_64.exe
+            binary_name: orbit-windows-x86_64.exe
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Install build tools
+      - name: Build Binary (Linux / macOS)
+        if: runner.os != 'Windows'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential
+          gcc -O3 -Wall -Wextra -Isrc src/main.c src/parser.c src/history.c src/commands.c src/system_utils.c -o ${{ matrix.binary_name }}
 
-      - name: Build Binary
+      - name: Build Binary (Windows)
+        if: runner.os == 'Windows'
         run: |
-          gcc -O3 -Wall -Wextra -Isrc src/main.c src/parser.c src/history.c src/commands.c src/system_utils.c -o orbit-linux-x86_64
+          gcc -O3 -Wall -Wextra -Isrc src/main.c src/parser.c src/history.c src/commands.c src/system_utils.c -o ${{ matrix.binary_name }}
 
-      - name: Create GitHub Release and Upload Asset
+      - name: Upload Release Asset
         uses: softprops/action-gh-release@v2
         with:
-          files: orbit-linux-x86_64
+          files: ${{ matrix.binary_name }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

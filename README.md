@@ -1,98 +1,87 @@
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/EngThi/Orbit)
+# 🪐 Orbit Shell
 
+A lightweight, modular, and interactive UNIX shell written in C, built for demonstration, learning, and customization.
 
-# Orbit Shell (α)
+## 🚀 Features
 
-A small command-line shell written in **C** to explore how real systems process, dispatch, and execute commands.
+- **Direct $PATH Command Execution:** Run any system binary directly (`ls -la`, `git status`, `python3`, `top`, `cat`, etc.) via `fork()` + `execvp()`.
+- **Command Table Dispatcher:** High-performance dispatcher utilizing function pointers and clean modular abstraction.
+- **Persistent Storage (`~/.orbit/`):** Automatically stores command history (`history.txt`) and aliases (`aliases.txt`) in your user home directory.
+- **Custom Aliases:** Create and persist shortcuts (e.g. `alias ll ls -la` -> typing `ll` executes `ls -la`).
+- **Dynamic Prompt:** Displays real-time current working directory context.
 
-Orbit started as a single-file learning project and is slowly evolving into a modular command execution engine. The goal isn't to recreate Bash, but to understand the core ideas behind shells, interpreters, and system tools from scratch.
+---
 
-## Features
+## 📦 Quick Start (Pre-compiled Binary)
 
-- **Command History**
-  Stores command history in `history.txt`, with support for viewing, replaying, and clearing entries.
-
-- **Aliases**
-
-  Create shortcuts for repetitive commands.
-
-  Example:
-  ```bash
-  alias ll run ls -la
-  ll
-  ```
-
-- **System Integration**
-  Execute Linux commands through Orbit and navigate directories with built-in wrappers.
-
-- **Dynamic Prompt**
-  Clean terminal prompt showing the current working directory.
-
-- **Command Dispatcher**
-  Commands are organized through a command table and function pointers instead of a long `if/else` chain.
-
-- **Modular Architecture**
-  Orbit is split into independent modules for parsing, history management, and command execution, making it easier to extend.
-
-## How it works
-
-![arquitetura](assets/arquitetura.png)
-
-Commands are parsed into tokens, routed through a command table, and executed by dedicated handlers. This structure keeps the code organized and makes adding new commands straightforward.
-
-## Current Commands
+If you downloaded `orbit-linux-x86_64` from the Releases page:
 
 ```bash
-help
-echo
-sum
-history
-repeat
-clear_history
-run
-cd
-alias
-```
-
-## Showcase
-
-
-Example session:
-
-```bash
-Orbit α > echo hello world
-
-Orbit α > sum 10 20 30
-
-Orbit α > history
-
-Orbit α > alias ll run ls -la
-
-Orbit α > ll
-```
-
-## Why I Built It
-
-I wanted to learn more than just C syntax.
-
-I wanted to understand how real command-driven systems work: parsing user input, dispatching commands, interacting with the operating system, keeping state, and organizing software into maintainable components.
-
-Orbit is my playground for exploring those concepts.
-
-## Build
-
-```bash
-make
-```
-
-## Download
-
-Pre-built Linux x86_64 binaries are available in the releases:
-
-**[Download the latest release](https://github.com/EngThi/Orbit/releases/latest)**
-
-After downloading:
-```bash
-chmod +x orbit-linux-x86_64
+chmod +x ./orbit-linux-x86_64
 ./orbit-linux-x86_64
 ```
+
+---
+
+## 🛠️ Building from Source
+
+### Prerequisites
+- `gcc` compiler
+- `make` utility
+
+### Instructions
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/EngThi/Orbit.git
+   cd Orbit
+   ```
+
+2. Build the shell:
+   ```bash
+   make
+   ```
+
+3. Run Orbit:
+   ```bash
+   ./orbit
+   ```
+
+---
+
+## 💡 Usage Examples
+
+```text
+[Orbit][/home/user] > ls -la
+[Orbit][/home/user] > alias ll ls -la
+[Orbit][/home/user] > ll
+[Orbit][/home/user] > history
+[Orbit][/home/user] > repeat 1
+[Orbit][/home/user] > help
+[Orbit][/home/user] > exit
+```
+
+---
+
+## 📁 Project Architecture
+
+```text
+Orbit/
+├── src/
+│   ├── main.c            # Main shell loop & dispatching logic
+│   ├── parser.c          # Tokenizer and input bounds checker
+│   ├── parser.h
+│   ├── commands.c        # Built-in handlers & alias expansion
+│   ├── commands.h
+│   ├── history.c         # Persistent history manager (~/.orbit/)
+│   ├── history.h
+│   ├── system_utils.c    # Dynamic prompt & fork/execvp execution
+│   └── system_utils.h
+├── Makefile
+├── README.md
+└── LICENSE
+```
+
+## 📜 License
+
+MIT License. See [LICENSE](LICENSE) for details.
