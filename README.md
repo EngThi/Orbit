@@ -1,18 +1,18 @@
-# 🪐 Orbit Shell
+# Orbit Shell
 
-A lightweight, modular, and interactive UNIX shell written in C, built for demonstration, learning, and customization.
+A simple, modular, interactive shell written in C, featuring command history, aliases, direct $PATH execution, and system wrappers.
 
-## 🚀 Features
+## Features
 
-- **Direct $PATH Command Execution:** Run any system binary directly (`ls -la`, `git status`, `python3`, `top`, `cat`, etc.) via `fork()` + `execvp()`.
-- **Command Table Dispatcher:** High-performance dispatcher utilizing function pointers and clean modular abstraction.
-- **Persistent Storage (`~/.orbit/`):** Automatically stores command history (`history.txt`) and aliases (`aliases.txt`) in your user home directory.
-- **Custom Aliases:** Create and persist shortcuts (e.g. `alias ll ls -la` -> typing `ll` executes `ls -la`).
+- **Direct $PATH Execution:** Run any system binary directly (`ls -la`, `git status`, `python3`, `cat`, etc.) via `fork()` + `execvp()`.
+- **Command Table Dispatcher:** Dispatcher using function pointers and clean modular abstraction.
+- **Persistent Storage (`~/.orbit/`):** Automatically stores command history (`history.txt`) and aliases (`aliases.txt`) in `~/.orbit/`.
+- **Custom Aliases:** Create and persist shortcuts (e.g., `alias ll ls -la` -> typing `ll` executes `ls -la`).
 - **Dynamic Prompt:** Displays real-time current working directory context.
 
 ---
 
-## 📦 Quick Start (Pre-compiled Binary)
+## Quick Start (Pre-compiled Binary)
 
 If you downloaded `orbit-linux-x86_64` from the Releases page:
 
@@ -23,7 +23,7 @@ chmod +x ./orbit-linux-x86_64
 
 ---
 
-## 🛠️ Building from Source
+## Building from Source
 
 ### Prerequisites
 - `gcc` compiler
@@ -49,7 +49,7 @@ chmod +x ./orbit-linux-x86_64
 
 ---
 
-## 💡 Usage Examples
+## Usage Examples
 
 ```text
 [Orbit][/home/user] > ls -la
@@ -63,7 +63,7 @@ chmod +x ./orbit-linux-x86_64
 
 ---
 
-## 📁 Project Architecture
+## Project Architecture
 
 ```text
 Orbit/
@@ -82,6 +82,6 @@ Orbit/
 └── LICENSE
 ```
 
-## 📜 License
+## License
 
 MIT License. See [LICENSE](LICENSE) for details.
