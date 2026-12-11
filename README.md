@@ -52,13 +52,13 @@ chmod +x ./orbit-linux-x86_64
 ## Usage Examples
 
 ```text
-[Orbit][/home/user] > ls -la
-[Orbit][/home/user] > alias ll ls -la
-[Orbit][/home/user] > ll
-[Orbit][/home/user] > history
-[Orbit][/home/user] > repeat 1
-[Orbit][/home/user] > help
-[Orbit][/home/user] > exit
+[Orbit][/path/to/project] > ls -la
+[Orbit][/path/to/project] > alias ll ls -la
+[Orbit][/path/to/project] > ll
+[Orbit][/path/to/project] > history
+[Orbit][/path/to/project] > repeat 1
+[Orbit][/path/to/project] > help
+[Orbit][/path/to/project] > exit
 ```
 
 ---
